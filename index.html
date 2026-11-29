@@ -164,6 +164,17 @@
       animation: celestialAppear 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
+    /* Lock Screen Wrong Password Shake */
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+
+    .animate-shake {
+      animation: gentleShake 0.42s ease-in-out;
+    }
+
     /* Moonlit Love Letter Envelope & Line Reveal */
     .moonlit-letter-card {
       background: linear-gradient(155deg, rgba(28, 22, 58, 0.78) 0%, rgba(12, 16, 40, 0.9) 100%);
@@ -273,8 +284,89 @@
   <!-- Twinkling Stars, Nebula Dust & Shooting Stars Canvas -->
   <canvas id="cosmosCanvas"></canvas>
 
-  <!-- Main Foreground Layer -->
-  <div class="relative z-10 min-h-screen flex flex-col justify-between max-w-5xl mx-auto px-4 py-5 sm:py-7">
+  <!-- ===================================================================== -->
+  <!-- ROYAL COSMIC PASSWORD GATE (Password: 0831Dhana)                      -->
+  <!-- ===================================================================== -->
+  <div
+    id="passwordLockGate"
+    class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-void/90 backdrop-blur-xl transition-opacity duration-700"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lockGateHeading"
+  >
+    <div
+      id="lockCardPanel"
+      class="w-full max-w-md celestial-glass-gold rounded-3xl p-7 sm:p-9 text-center relative overflow-hidden animate-celestial-in"
+    >
+      <!-- Ambient Corner Glows -->
+      <div class="absolute -top-16 -right-16 w-40 h-40 rounded-full bg-nebulaPink/25 blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-16 -left-16 w-40 h-40 rounded-full bg-starGold/20 blur-3xl pointer-events-none"></div>
+
+      <!-- Crown & Lock Emblem -->
+      <div class="w-16 h-16 mx-auto rounded-full bg-gradient-to-br from-nebulaPink/35 via-indigoDeep to-starGold/25 border-2 border-starGold/65 shadow-[0_0_35px_rgba(255,228,158,0.4)] flex items-center justify-center text-3xl mb-4">
+        🔐
+      </div>
+
+      <span class="text-[10px] sm:text-xs uppercase tracking-[0.28em] text-roseGold font-semibold">
+        Private Universe • A ❤️ F
+      </span>
+
+      <h2
+        id="lockGateHeading"
+        class="font-serif italic text-3xl sm:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-starGold via-roseGold to-starGold mt-1.5"
+      >
+        Sirf Meri Dhana Ke Liye ✨
+      </h2>
+
+      <p class="text-xs sm:text-sm text-indigo-100/85 mt-2.5 leading-relaxed">
+        Meri pyari <span class="text-starGold font-semibold">Dhana</span>, is universe ke andar tumhare <span class="text-roseGold font-semibold">Bacha</span> ne ek khaas 7-Month Anniversary surprise chhupaya hai. Unlock karne ke liye apna secret password daalo 💖
+      </p>
+
+      <!-- Password Form -->
+      <form id="unlockUniverseForm" class="mt-5 space-y-3.5 text-left" autocomplete="off">
+        <div>
+          <label for="secretPasswordInput" class="block text-xs font-semibold text-starGold mb-1.5">
+            🗝️ Enter Secret Password:
+          </label>
+          <div class="relative flex items-center">
+            <input
+              id="secretPasswordInput"
+              type="password"
+              placeholder="Enter password..."
+              required
+              class="w-full rounded-2xl bg-black/50 border border-starGold/45 pl-4 pr-12 py-3 text-sm text-white placeholder-indigo-200/40 focus:outline-none focus:border-starGold tracking-wider"
+            />
+            <button
+              id="togglePwdVisibilityBtn"
+              type="button"
+              aria-label="Show or hide password"
+              class="absolute right-3.5 text-sm text-roseGold hover:text-starGold transition cursor-pointer"
+            >
+              👁️
+            </button>
+          </div>
+        </div>
+
+        <p class="text-[11px] text-roseGold/85 italic text-center">
+          💡 Hint: Tumhara special birthday date (MMDD) + tumhara pyara naam ✨
+        </p>
+
+        <p id="passwordErrorMsg" class="hidden text-xs text-rose-400 font-medium text-center">
+          ❌ Galat password hai meri jaan! Phir se try karo (Hint: 0831 + Naam) 💖
+        </p>
+
+        <button
+          type="submit"
+          class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-nebulaPink via-rose-500 to-starGold text-void font-bold text-sm shadow-[0_0_25px_rgba(217,107,152,0.45)] hover:opacity-95 transition active:scale-95 cursor-pointer"
+        >
+          ✨ Unlock Our Universe ❤️
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Main Foreground Layer (Hidden until password unlocked) -->
+  <div id="mainWebsiteContent" class="hidden relative z-10 min-h-screen flex-col justify-between max-w-5xl mx-auto px-4 py-5 sm:py-7">
 
     <!-- TOP BAR: Date Monogram & Ambient Starlight Audio Toggle -->
     <header class="flex flex-wrap items-center justify-between gap-3">
@@ -401,7 +493,7 @@
           class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-roseGold/20 via-nebulaPink/30 to-starGold/20 hover:from-roseGold/30 hover:to-starGold/30 border border-starGold/40 text-xs sm:text-sm font-medium text-starGold shadow-lg transition active:scale-95"
         >
           <span>💌</span>
-          <span>Read My Special Letter: Subha Se Raat Tak</span>
+          <span>Read My Special Letters For You</span>
           <span>↓</span>
         </a>
       </div>
@@ -456,7 +548,7 @@
       </section>
 
       <!-- =================================================================== -->
-      <!-- DEDICATED MOONLIT LOVE LETTER SECTION ("Subha Se Raat Tak")         -->
+      <!-- DEDICATED MOONLIT LOVE LETTER 1 ("Subha Se Raat Tak")               -->
       <!-- =================================================================== -->
       <section
         id="specialLoveLetterSection"
@@ -533,6 +625,180 @@
                 </button>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- LOVE LETTER 2: "Har Khushi Aur Har Dukh Mujhse Share Karna"         -->
+      <!-- =================================================================== -->
+      <section
+        id="trustAndSharingLetterSection"
+        aria-label="Trust and Sharing Letter for Dhana"
+        class="w-full max-w-2xl mx-auto my-6 px-1"
+      >
+        <div class="celestial-glass-gold rounded-3xl p-6 sm:p-9 relative overflow-hidden">
+          <!-- Decorative Top Emblem -->
+          <div class="flex flex-col items-center text-center mb-5">
+            <div class="w-12 h-12 rounded-full bg-nebulaPink/20 border border-starGold/45 flex items-center justify-center text-xl shadow-md mb-3">
+              🤝
+            </div>
+            <span class="text-[10px] sm:text-xs uppercase tracking-[0.26em] text-roseGold font-semibold">
+              Dil Ki Baat • Trust &amp; Saath
+            </span>
+            <h2 class="font-serif italic text-2xl sm:text-4xl font-semibold text-starGold mt-1.5">
+              Har Khushi Aur Har Dukh Mujhse Share Karna ❤️
+            </h2>
+            <div class="w-24 h-px bg-gradient-to-r from-transparent via-starGold/75 to-transparent mt-3"></div>
+          </div>
+
+          <!-- Sealed Cover -->
+          <div id="trustLetterClosedCover" class="text-center py-4 space-y-4">
+            <p class="text-xs sm:text-sm text-indigo-100/85 max-w-md mx-auto leading-relaxed">
+              Meri jaan <span class="text-starGold font-semibold">Dhana</span>, tumhare <span class="text-roseGold font-semibold">Bacha</span> ka ek aur dil se likha hua khat hai—jo sirf tumhare bharose aur hamare rishte ke liye hai. Tap karke padho...
+            </p>
+            <button
+              id="unsealTrustLetterBtn"
+              type="button"
+              class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-gradient-to-r from-starGold via-amber-200 to-roseGold text-void font-bold text-xs sm:text-sm shadow-xl hover:opacity-95 transition active:scale-95 cursor-pointer"
+            >
+              <span>💖</span>
+              <span>Read This Special Promise Letter</span>
+            </button>
+          </div>
+
+          <!-- Unsealed Letter Body -->
+          <div id="trustLetterOpenedBody" class="hidden space-y-4 text-left animate-celestial-in">
+            <p class="font-serif italic text-lg sm:text-xl text-roseGold">
+              Meri Pyari Dhana,
+            </p>
+
+            <div class="space-y-3.5 text-sm sm:text-base text-indigo-100/95 leading-relaxed font-light">
+              <p>
+                Aaj main tumhe ek baat bahut dil se kehna chahta hoon, Dhana. Tumhari zindagi mein jo bhi hua ho—chahe woh koi chhoti si khushi ho, koi badi kamyabi ho, ya phir koi dukh, tension, ya kisi baat ka bura laga ho—tum <span class="text-starGold font-semibold">bina kisi jhijhak ke sab kuch mujhe bataya karo</span> ❤️.
+              </p>
+
+              <p>
+                Kabhi bhi apne dil mein yeh mat sochna ki main kya sochunga ya naraz ho jaunga. Main tumhare baare mein <span class="text-roseGold font-semibold">kabhi kuch bhi galat nahi sochunga</span>, meri jaan. Main sirf tumhara lover hi nahi, balki tumhara sabse achha dost, tumhara humdard aur tumhara apna ghar hoon jahan tum bina dare apne dil ka har bojh halka kar sakti ho 🤗💖.
+              </p>
+
+              <p>
+                Jab tum khush hoti ho, toh tumhari hasi mein shaamil ho kar meri khushi dugni ho jaati hai. Aur jab tum udaas ya pareshaan hoti ho, toh main tumhara haath thaam kar tumhari har takleef ko baantna chahta hoon—taaki tumhe kabhi bhi khud ko akela mehsoos na karna pade 🥺❤️‍🩹.
+              </p>
+
+              <p>
+                Isliye aaj mujhse waada karo meri cutiy wifey, ki achha ho ya bura, hasi ho ya aansu—tum har baat sabse pehle apne <span class="text-starGold font-semibold">Bacha</span> ko bataogi. Main hamesha tumhe samjhunga, pyaar karunga aur har haal mein tumhare saath khada rahunga ✨💞.
+              </p>
+            </div>
+
+            <!-- Signature & Interactive Promise Button -->
+            <div class="pt-4 mt-4 border-t border-white/15 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p class="text-xs text-indigo-200/70">Hamesha tumhare saath,</p>
+                <p class="font-cursive text-3xl text-starGold mt-0.5">
+                  Tumhara Bacha — A <span class="text-rose-400 text-2xl">❤️</span> F
+                </p>
+              </div>
+
+              <button
+                id="dhanaPromiseShareBtn"
+                type="button"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-gradient-to-r from-nebulaPink to-rose-600 text-white font-semibold text-xs sm:text-sm shadow-lg hover:opacity-95 transition active:scale-95 cursor-pointer"
+              >
+                <span>🤝</span>
+                <span id="dhanaPromiseBtnText">Promise Bacha, Sab Bataungi ❤️</span>
+              </button>
+            </div>
+            <p id="trustPromiseFeedback" class="text-xs text-roseGold italic hidden text-right"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- LOVE LETTER 3: "Main Sirf Aapka Hoon — Apna Haq Jataya Karo"        -->
+      <!-- =================================================================== -->
+      <section
+        id="haqAndBachaLetterSection"
+        aria-label="Special Letter About Rights and Love for Dhana"
+        class="w-full max-w-2xl mx-auto my-6 px-1"
+      >
+        <div class="moonlit-letter-card rounded-3xl p-6 sm:p-9 relative overflow-hidden">
+          <!-- Decorative Top Emblem -->
+          <div class="flex flex-col items-center text-center mb-5">
+            <div class="w-12 h-12 rounded-full bg-starGold/15 border border-starGold/45 flex items-center justify-center text-xl shadow-md mb-3">
+              🫰
+            </div>
+            <span class="text-[10px] sm:text-xs uppercase tracking-[0.26em] text-roseGold font-semibold">
+              Sirf Tumhara Bacha • Pura Haq
+            </span>
+            <h2 class="font-serif italic text-2xl sm:text-4xl font-semibold text-starGold mt-1.5">
+              Main Sirf Aapka Hoon — Apna Haq Jataya Karo ❤️
+            </h2>
+            <div class="w-24 h-px bg-gradient-to-r from-transparent via-roseGold/75 to-transparent mt-3"></div>
+          </div>
+
+          <!-- Sealed Cover -->
+          <div id="haqLetterClosedCover" class="text-center py-4 space-y-4">
+            <p class="text-xs sm:text-sm text-indigo-100/85 max-w-md mx-auto leading-relaxed">
+              Meri jaan <span class="text-starGold font-semibold">Dhana</span>, tumhare <span class="text-roseGold font-semibold">Bacha</span> ne apne dil ka sabse sachcha ehsaas is khat mein likha hai. Tap karke kholo...
+            </p>
+            <button
+              id="unsealHaqLetterBtn"
+              type="button"
+              class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-gradient-to-r from-nebulaPink to-starGold text-void font-bold text-xs sm:text-sm shadow-xl hover:opacity-95 transition active:scale-95 cursor-pointer"
+            >
+              <span>💌</span>
+              <span>Unseal &amp; Read My Heart</span>
+            </button>
+          </div>
+
+          <!-- Unsealed Letter Content -->
+          <div id="haqLetterOpenedBody" class="hidden space-y-4 text-left animate-celestial-in">
+            <p class="font-serif italic text-lg sm:text-xl text-roseGold">
+              Meri Pyari Dhana,
+            </p>
+
+            <div class="space-y-3.5 text-sm sm:text-base text-indigo-100/95 leading-relaxed font-light">
+              <p>
+                Meri jaan Dhana, main jo bhi hoon, jaisa bhi hoon—<span class="text-starGold font-semibold">sirf aur sirf aapka hoon</span> ❤️. Mujh par aapka poora haq hai, isliye hamesha mujh par apna haq jataya karo.
+              </p>
+
+              <p>
+                Jab aap mujh par gussa hoti ho ya kisi baat se naraz hoti ho, toh Dhana—aap mujhe daanto, maaro, ya jo bhi aapka dil kare woh karo, par <span class="text-roseGold font-semibold">please kabhi mujhse baat karna band mat karna</span> 🥺. Aapki khamoshi mujhse bilkul bardasht nahi hoti, main aapke bina aur aapki baaton ke bina bilkul jee nahi paunga meri jaan.
+              </p>
+
+              <p>
+                Agar mujhse kabhi koi galti ho jaye ya main kuch galat karoon, toh mujh par gussa karo, mujhe samjhao aur daanto—main aapki har ek baat manunga. Aap mujhe seedha bolo ki <em>"yahan mat jao, woh mat karo"</em>, main bina kisi sawaal ke aapki har baat manunga, bas kabhi naraz ho kar baat karna band mat karna 💖.
+              </p>
+
+              <p>
+                Aur ek baat sach kahoon Dhana—aapki woh <span class="text-starGold font-semibold">bachpana bhari pyari harkatein</span> mujhe bahut zyada pasand hain 🥰. Aap mere paas zidd kiya karo, mujhse kaha karo ki <em>"Bacha mujhe yeh chahiye, mujhe woh chahiye"</em>—aapki har chhoti-badi zidd poori karna mujhe sabse zyada khushi deta hai.
+              </p>
+
+              <p>
+                Aakhir mein bas itna hi kahunga meri cutiy wifey, ki main poori tarah se sirf aapka hoon—aap mujhe jo chahe bol sakti ho, daant sakti ho, ya jo chahe kar sakti ho, par <span class="text-roseGold font-semibold">kabhi mujhse baat karna band mat karna🥺 jaana</span>. I love you hamesha ke liye Dhana ♾️❤️.
+              </p>
+            </div>
+
+            <!-- Signature & Interactive Heart Button -->
+            <div class="pt-4 mt-4 border-t border-white/15 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p class="text-xs text-indigo-200/70">Sirf aur sirf aapka,</p>
+                <p class="font-cursive text-3xl text-starGold mt-0.5">
+                  Tumhara Bacha — A <span class="text-rose-400 text-2xl">❤️</span> F
+                </p>
+              </div>
+
+              <button
+                id="dhanaHaqAcceptBtn"
+                type="button"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-gradient-to-r from-starGold via-amber-200 to-roseGold text-void font-bold text-xs sm:text-sm shadow-lg hover:opacity-95 transition active:scale-95 cursor-pointer"
+              >
+                <span>🫰</span>
+                <span id="dhanaHaqBtnText">Promise Bacha, Kabhi Baat Band Nahi Karungi ❤️</span>
+              </button>
+            </div>
+            <p id="haqLetterFeedback" class="text-xs text-roseGold italic hidden text-right"></p>
           </div>
         </div>
       </section>
@@ -1254,14 +1520,25 @@
         "Har sitare mein tumhara chehra, har dua mein sirf tumhara naam — A ❤️ F"
       </p>
 
-      <button
-        id="openCustomizeModalBtn"
-        type="button"
-        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.05] hover:bg-white/[0.12] border border-white/15 text-indigo-100/80 hover:text-starGold transition cursor-pointer"
-      >
-        <span>✏️</span>
-        <span>Customize &amp; Save</span>
-      </button>
+      <div class="flex items-center gap-2">
+        <button
+          id="lockWebsiteAgainBtn"
+          type="button"
+          class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/[0.05] hover:bg-white/[0.12] border border-white/15 text-indigo-100/80 hover:text-roseGold transition cursor-pointer"
+        >
+          <span>🔒</span>
+          <span>Lock</span>
+        </button>
+
+        <button
+          id="openCustomizeModalBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.05] hover:bg-white/[0.12] border border-white/15 text-indigo-100/80 hover:text-starGold transition cursor-pointer"
+        >
+          <span>✏️</span>
+          <span>Customize &amp; Save</span>
+        </button>
+      </div>
     </footer>
   </div>
 
@@ -1616,6 +1893,11 @@
   <!-- ===================================================================== -->
   <script>
     // =========================================================================
+    // 🔐 WEBSITE SECRET PASSWORD SETTING (0831Dhana) 🔐
+    // =========================================================================
+    const WEBSITE_SECRET_PASSWORD = "0831Dhana";
+
+    // =========================================================================
     // 🎶 YAHAN APNA BACKGROUND SONG FILE NAME LIKHEIN 🎶
     // =========================================================================
     let embeddedBgSongDataUrl = "love_song.mp4";
@@ -1632,6 +1914,74 @@
     // =========================================================================
     let embeddedVideo1Src = "video1.mp4";
     let embeddedVideo2Src = "video2.mp4";
+
+    /**
+     * 0. PASSWORD LOCK GATE CONTROLLER (Asks password on EVERY open/reload)
+     */
+    const passwordLockGate = document.getElementById("passwordLockGate");
+    const lockCardPanel = document.getElementById("lockCardPanel");
+    const unlockUniverseForm = document.getElementById("unlockUniverseForm");
+    const secretPasswordInput = document.getElementById("secretPasswordInput");
+    const togglePwdVisibilityBtn = document.getElementById("togglePwdVisibilityBtn");
+    const passwordErrorMsg = document.getElementById("passwordErrorMsg");
+    const mainWebsiteContent = document.getElementById("mainWebsiteContent");
+    const lockWebsiteAgainBtn = document.getElementById("lockWebsiteAgainBtn");
+
+    // Clear any older stored unlock flag so every fresh open requires the password
+    try {
+      localStorage.removeItem("dhana_universe_unlocked_v1");
+    } catch (err) {}
+
+    function revealMainUniverse(withCelebration = true) {
+      passwordLockGate.classList.add("opacity-0", "pointer-events-none");
+      setTimeout(() => {
+        passwordLockGate.classList.add("hidden");
+      }, 650);
+      mainWebsiteContent.classList.remove("hidden");
+      mainWebsiteContent.classList.add("flex");
+
+      if (withCelebration) {
+        launchShootingStar("Welcome Meri Jaan Dhana ❤️");
+        spawnSparkleBurst(window.innerWidth / 2, window.innerHeight * 0.45, 65);
+      }
+    }
+
+    if (togglePwdVisibilityBtn) {
+      togglePwdVisibilityBtn.addEventListener("click", () => {
+        const isPwd = secretPasswordInput.type === "password";
+        secretPasswordInput.type = isPwd ? "text" : "password";
+        togglePwdVisibilityBtn.textContent = isPwd ? "🙈" : "👁️";
+      });
+    }
+
+    if (unlockUniverseForm) {
+      unlockUniverseForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const entered = secretPasswordInput.value.trim();
+        if (entered.toLowerCase() === WEBSITE_SECRET_PASSWORD.toLowerCase()) {
+          passwordErrorMsg.classList.add("hidden");
+          revealMainUniverse(true);
+        } else {
+          passwordErrorMsg.classList.remove("hidden");
+          lockCardPanel.classList.remove("animate-shake");
+          void lockCardPanel.offsetWidth;
+          lockCardPanel.classList.add("animate-shake");
+          secretPasswordInput.focus();
+          secretPasswordInput.select();
+        }
+      });
+    }
+
+    if (lockWebsiteAgainBtn) {
+      lockWebsiteAgainBtn.addEventListener("click", () => {
+        secretPasswordInput.value = "";
+        passwordErrorMsg.classList.add("hidden");
+        mainWebsiteContent.classList.add("hidden");
+        mainWebsiteContent.classList.remove("flex");
+        passwordLockGate.classList.remove("hidden", "opacity-0", "pointer-events-none");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
 
     /**
      * 1. SEVEN STARS CONSTELLATION DATA (Heart + Infinity Cosmic Path)
@@ -2339,7 +2689,7 @@
     });
 
     /**
-     * 8. SPECIAL LOVE LETTER REVEAL & FLOATING WHISPERS
+     * 8. SPECIAL LOVE LETTERS REVEAL & FLOATING WHISPERS
      */
     const specialLetterHeadingEl = document.getElementById("specialLetterHeading");
     const letterClosedCover = document.getElementById("letterClosedCover");
@@ -2385,11 +2735,59 @@
       spawnSparkleBurst(window.innerWidth / 2, window.innerHeight * 0.55, 45);
     });
 
+    // Trust & Sharing Letter ("Har Khushi Aur Har Dukh Mujhse Share Karna")
+    const trustLetterClosedCover = document.getElementById("trustLetterClosedCover");
+    const trustLetterOpenedBody = document.getElementById("trustLetterOpenedBody");
+    const dhanaPromiseShareBtn = document.getElementById("dhanaPromiseShareBtn");
+    const dhanaPromiseBtnText = document.getElementById("dhanaPromiseBtnText");
+    const trustPromiseFeedback = document.getElementById("trustPromiseFeedback");
+
+    document.getElementById("unsealTrustLetterBtn").addEventListener("click", () => {
+      trustLetterClosedCover.classList.add("hidden");
+      trustLetterOpenedBody.classList.remove("hidden");
+      launchShootingStar("Hamesha Tumhare Saath • A ❤️ F");
+      spawnSparkleBurst(window.innerWidth / 2, window.innerHeight * 0.55, 42);
+    });
+
+    if (dhanaPromiseShareBtn) {
+      dhanaPromiseShareBtn.addEventListener("click", () => {
+        dhanaPromiseBtnText.textContent = "✅ Promised! Har Baat Sirf Bacha Se ❤️";
+        trustPromiseFeedback.textContent = "💖 Bacha ko yeh waada bahut pasand aaya! Tum hamesha bina soche sab bata sakti ho.";
+        trustPromiseFeedback.classList.remove("hidden");
+        launchShootingStar("Dhana's Promise • A ❤️ F");
+        spawnSparkleBurst(window.innerWidth / 2, window.innerHeight * 0.6, 45);
+      });
+    }
+
+    // Haq & Bacha Letter ("Main Sirf Aapka Hoon — Apna Haq Jataya Karo")
+    const haqLetterClosedCover = document.getElementById("haqLetterClosedCover");
+    const haqLetterOpenedBody = document.getElementById("haqLetterOpenedBody");
+    const dhanaHaqAcceptBtn = document.getElementById("dhanaHaqAcceptBtn");
+    const dhanaHaqBtnText = document.getElementById("dhanaHaqBtnText");
+    const haqLetterFeedback = document.getElementById("haqLetterFeedback");
+
+    document.getElementById("unsealHaqLetterBtn").addEventListener("click", () => {
+      haqLetterClosedCover.classList.add("hidden");
+      haqLetterOpenedBody.classList.remove("hidden");
+      launchShootingStar("Main Sirf Aapka Hoon • A ❤️ F");
+      spawnSparkleBurst(window.innerWidth / 2, window.innerHeight * 0.55, 45);
+    });
+
+    if (dhanaHaqAcceptBtn) {
+      dhanaHaqAcceptBtn.addEventListener("click", () => {
+        dhanaHaqBtnText.textContent = "✅ Promised! Kabhi Baat Band Nahi Karungi ❤️";
+        haqLetterFeedback.textContent = "💖 Bacha ko sukoon mil gaya! Hamesha aise hi apna haq aur zidd dikhati rehna, Dhana.";
+        haqLetterFeedback.classList.remove("hidden");
+        launchShootingStar("A ❤️ F • Hamesha Saath");
+        spawnSparkleBurst(window.innerWidth / 2, window.innerHeight * 0.6, 50);
+      });
+    }
+
     // Gentle Rotating Romantic Whispers below Constellation
     const loveWhispers = [
       "\"Subha ki pehli video call se raat ki aakhri goodnight tak, meri har khushi tum ho...\"",
-      "\"Tumhari sleepy morning smile dekh kar hi mera poora din roshan ho jaata hai ❤️\"",
-      "\"Dooriyan sirf naqshe par hain Dhana, tum toh har pal mere dil mein rehti ho ✨\"",
+      "\"Main sirf aapka hoon Dhana—daanto, gussa karo, par kabhi baat karna band mat karna ❤️\"",
+      "\"Khushi ho ya dukh, har baat bina soche apne Bacha ko bataya karo Dhana ✨\"",
       "\"7 mahine ho gaye A & F ko, aur har din tumse pyaar aur gehra hota ja raha hai 🌙\""
     ];
     let whisperIndex = 0;
@@ -2775,7 +3173,7 @@
       requestAnimationFrame(renderCosmosLoop);
     }
 
-    // Start Everything on Window Load
+    // Start Everything on Window Load (Always starts locked until 0831Dhana is entered)
     window.onload = function () {
       const imgEl = document.getElementById("coupleLovePhoto");
       if (imgEl && embeddedLovePhotoSrc) imgEl.src = embeddedLovePhotoSrc;
@@ -2791,6 +3189,12 @@
       renderVideoGiftPass();
       loadSavedDhanaFeelings();
       renderCosmosLoop();
+
+      if (secretPasswordInput) {
+        secretPasswordInput.value = "";
+        secretPasswordInput.focus();
+      }
+
       setTimeout(() => launchShootingStar("30 Nov • A ❤️ F"), 1200);
     };
   </script>
